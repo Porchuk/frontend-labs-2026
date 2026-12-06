@@ -5,12 +5,11 @@ export default defineConfig({
   base: './',
   plugins: [tailwindcss()],
   build: {
-    assetsDir: '',
     rollupOptions: {
       input: 'app.html',
       output: {
-        entryFileNames: 'site-[hash].js',
-        assetFileNames: 'site-[hash][extname]',
+        entryFileNames: 'assets/site-[hash].js',
+        assetFileNames: 'assets/site-[hash][extname]',
       },
     },
   },
