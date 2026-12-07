@@ -4,7 +4,7 @@ import { HashRouter, Link, Route, Routes } from 'react-router-dom'
 import { StaticDemo } from './lab01/TrafficLights.jsx'
 import { LocalDemo } from './lab03/SignalPanel.jsx'
 import { TrafficLightsProvider, TrafficPage, StatsPage } from './lab04/TrafficPages.jsx'
-import { Layout } from './lab06/Layout.jsx'
+import { LabNavigation, Layout } from './lab06/Layout.jsx'
 import { AuthProvider, RequireAuth, Login } from './lab07/auth.jsx'
 import { F1TrafficLightPage } from './assessment/F1TrafficLight.jsx'
 import './lab06/styles.css'
@@ -18,7 +18,6 @@ const requestedLab = Number(new URLSearchParams(location.search).get('lab') || 8
 const lab = titles[requestedLab - 1] && Number.isInteger(requestedLab) ? requestedLab : 8
 
 function Home() {
-  if (lab <= 3) return <><h1>Світлофор</h1>{lab === 1 ? <StaticDemo /> : <LocalDemo automatic={lab >= 3} />}</>
   return (
     <section className="panel overview">
       <h1>Світлофор</h1>
@@ -51,12 +50,28 @@ function AppRoutes() {
   )
 }
 
+function EarlyLab() {
+  return (
+    <div className="site-shell">
+      <header className="masthead"><a className="brand" href="?lab=1">Світлофор</a></header>
+      <main>
+        <p className="checkpoint">Лабораторна {lab} · {titles[lab - 1]}</p>
+        <h1>Світлофор</h1>
+        {lab === 1 ? <StaticDemo /> : <LocalDemo automatic={lab === 3} />}
+      </main>
+      <LabNavigation lab={lab} titles={titles} />
+    </div>
+  )
+}
+
+const routedLab = (
+  <HashRouter>
+    <TrafficLightsProvider persistence={lab >= 5}><AppRoutes /></TrafficLightsProvider>
+  </HashRouter>
+)
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthProvider>
-      <HashRouter>
-        {lab >= 4 ? <TrafficLightsProvider persistence={lab >= 5}><AppRoutes /></TrafficLightsProvider> : <AppRoutes />}
-      </HashRouter>
-    </AuthProvider>
+    {lab <= 3 ? <EarlyLab /> : <AuthProvider>{routedLab}</AuthProvider>}
   </StrictMode>,
 )
