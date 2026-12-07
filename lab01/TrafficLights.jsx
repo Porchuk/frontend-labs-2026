@@ -1,18 +1,7 @@
 import React from 'react'
-import { captions, signals } from './signals.js'
+import { signals } from './signals.js'
 
-function Light({ color, active, onSelect, disabled }) {
-  const lamp = <span className={`lamp lamp-${color}${active ? ' lit' : ''}`} aria-hidden="true" />
-  if (!onSelect) {
-    return <span className="lamp-view" role="img" aria-label={`${captions[color]}${active ? ', активний' : ''}`}>{lamp}</span>
-  }
-  return (
-    <button type="button" className="lamp-button" aria-label={captions[color]}
-      aria-pressed={Boolean(active)} disabled={disabled} onClick={() => onSelect(color)}>
-      {lamp}
-    </button>
-  )
-}
+import { Light } from './Light.jsx'
 
 export function TrafficLights({ orientation = 'vertical', active, onSelect, disabled }) {
   return (
