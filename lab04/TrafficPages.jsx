@@ -3,7 +3,7 @@ import { signals } from '../lab01/signals.js'
 import { StatsBar } from '../lab02/StatsBar.jsx'
 import { SignalPanel } from '../lab03/SignalPanel.jsx'
 import { useTraffic } from '../lab03/useTraffic.js'
-import { listTrafficLights, updateTrafficLightState } from '../lab05/trafficLightsApi.js'
+import { listTrafficLights, updateTrafficLightState } from '../lab05/src/api/trafficLightsApi.js'
 import { StoragePanel } from '../lab05/StoragePanel.jsx'
 
 export const TrafficContext = createContext(null)
