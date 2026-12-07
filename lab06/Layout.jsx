@@ -28,14 +28,20 @@ export function Layout({ lab, titles }) {
         <p className="checkpoint">{lab === 8 ? 'Залікова робота' : `Лабораторна ${lab} · ${titles[lab - 1]}`}</p>
         <Outlet />
       </main>
-      <footer>
-        <nav aria-label="Лабораторні роботи">
-          {titles.map((title, index) => (
-            <a key={title} href={`?lab=${index + 1}`} aria-current={lab === index + 1 ? 'page' : undefined}
-              title={title}>{index === 7 ? 'Залікова' : `ЛР ${index + 1}`}</a>
-          ))}
-        </nav>
-      </footer>
+      <LabNavigation lab={lab} titles={titles} />
     </div>
+  )
+}
+
+export function LabNavigation({ lab, titles }) {
+  return (
+    <footer>
+      <nav aria-label="Лабораторні роботи">
+        {titles.map((title, index) => (
+          <a key={title} href={`?lab=${index + 1}`} aria-current={lab === index + 1 ? 'page' : undefined}
+            title={title}>{index === 7 ? 'Залікова' : `ЛР ${index + 1}`}</a>
+        ))}
+      </nav>
+    </footer>
   )
 }
