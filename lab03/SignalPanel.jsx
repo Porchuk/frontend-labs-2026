@@ -19,7 +19,7 @@ export function SignalPanel({ traffic, controls = false, pending = false, automa
             {horizontal ? 'Вертикальна орієнтація' : 'Горизонтальна орієнтація'}
           </button>
           {automatic && (
-            <button className="btn btn-primary" disabled={pending}
+            <button className={running ? 'btn btn-error btn-outline' : 'btn btn-primary'} disabled={pending}
               onClick={() => dispatch({ type: 'run', running: !running })}>
               {running ? 'Зупинити' : 'Запустити'}
             </button>
